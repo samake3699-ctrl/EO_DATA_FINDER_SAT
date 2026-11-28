@@ -306,7 +306,7 @@ Development follows an iterative sprint-based workflow using GitHub Projects for
 
 - **Sprint 4 — Environmental Analytics**
   - [Sprint 4 Report](SPRINT_4.md)
-  - Demo video: coming soon
+  - [Watch Sprint 4 Demo](https://github.com/samake3699-ctrl/EO_DATA_FINDER_SAT/releases/tag/sprint-4)
 
 **GitHub Project Board:**
 https://github.com/users/samake3699-ctrl/projects/1/views/1
