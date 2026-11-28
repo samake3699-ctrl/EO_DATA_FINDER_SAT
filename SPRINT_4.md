@@ -5,7 +5,7 @@
 **Group:** M80-103CB-26  
 **University:** Moscow Aviation Institute (MAI)  
 **Sprint period:** November 16–29, 2026  
-**Sprint status:** Core features implemented and tested; demo video pending.
+**Sprint status:** Core features implemented, tested, and demonstrated; demo video published on GitHub Releases.
 
 ## 1. Sprint Goal
 
@@ -52,12 +52,11 @@ These practices are useful because EO Data Finder depends on external data sourc
 
 **Experiments for the next sprint:**
 
-1. Automate the existing backend tests and frontend build checks during development.
-2. Check how rainfall periods and satellite acquisition dates should be aligned before producing an experimental risk indicator.
+1. Test a simple, interpretable drought-risk indicator combining NDVI and rainfall.
+2. Try exporting the analysis results with their data sources and an experimental validation note.
 
 ## 6. Next Steps
 
-- Complete and publish the Sprint 4 English demonstration video.
 - Finalize the MVP during Sprint 5, including the planned **experimental Low/Moderate/High drought-risk estimate** and result export.
 - Improve verification and prepare the final demonstration and Agile reflection.
 
@@ -69,4 +68,5 @@ https://github.com/samake3699-ctrl/EO_DATA_FINDER_SAT/tree/s4-prep
 **Agile Project Board:**  
 https://github.com/users/samake3699-ctrl/projects/1/views/1
 
-**Demo video:** Pending recording and publication on GitHub Releases.
+**Demo video:**  
+https://github.com/samake3699-ctrl/EO_DATA_FINDER_SAT/releases/tag/sprint-4
