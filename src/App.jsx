@@ -100,6 +100,17 @@ if (!prepareResponse.ok) {
   const selectedAreaLabel =
     PILOT_AREAS.find((area) => area.value === form.area)?.label ?? form.area;
 
+// Sprint 5 - Dynamic rainfall period
+const rainfallPeriod = analysisData?.rainfallAnalysis?.analysisMonth
+  ? new Date(
+      `${analysisData.rainfallAnalysis.analysisMonth}-01T00:00:00Z`
+    ).toLocaleDateString("en-US", {
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    })
+  : "Unavailable";
+
   function handleChange(event) {
     const { name, value } = event.target;
 
@@ -725,7 +736,7 @@ async function handleSaveProduct() {
           : "No data"}
   </strong>
 
-  <small>CHIRPS · October 2025 · Baseline 1991–2020</small>
+  <small>CHIRPS · {rainfallPeriod} · Baseline 1991–2020</small>
 </article>
 
 
@@ -755,16 +766,32 @@ async function handleSaveProduct() {
     </span>
   </div>
 
-  <div className="s4-analysis-visual">
-  <img
-    src="http://127.0.0.1:8000/api/analysis/chirps-chart"
-    alt="CHIRPS rainfall comparison for Sikasso"
-    className="s4-analysis-img"
-  />
+  
+<div className="s4-analysis-visual">
+  {analysisData?.rainfallAnalysis?.analysisMonth &&
+  analysisData?.ndviAnalysis?.productId === selectedProductId &&
+  !analysisLoading ? (
+    <img
+      key={analysisData.rainfallAnalysis.analysisMonth}
+      src={`http://127.0.0.1:8000/api/analysis/chirps-chart?year=${
+        analysisData.rainfallAnalysis.analysisMonth.slice(0, 4)
+      }&month=${
+        Number(analysisData.rainfallAnalysis.analysisMonth.slice(5, 7))
+      }`}
+      alt={`CHIRPS rainfall comparison - ${analysisData.rainfallAnalysis.analysisMonth}`}
+      className="s4-analysis-img"
+    />
+  ) : (
+    <p className="validation-note">
+      {analysisLoading
+        ? "Loading rainfall chart..."
+        : "Rainfall chart unavailable."}
+    </p>
+  )}
 </div>
 
   <p className="validation-note">
-    CHIRPS v3 · Sikasso pilot point · October 2025.
+    CHIRPS v3 · Sikasso pilot point · {rainfallPeriod}.
     Comparison with the 1991–2020 and 1995–2024
     historical references.
   </p>
@@ -801,16 +828,17 @@ async function handleSaveProduct() {
           
 
 <p className="analysis-disclaimer">
-  Sprint 4 — Real satellite analysis for Sikasso, Mali.
-  The NDVI map and statistics are calculated from
-  the selected Sentinel-2 product.
+  EO Data Finder — Environmental analysis for Sikasso, Mali.
 
-  Rainfall anomalies are derived from CHIRPS v3
-  for October 2025, using historical references.
+  Vegetation indicators are calculated from the selected
+  Sentinel-2 Level-2A product.
 
-  Drought-risk prediction is planned for Sprint 5.
-  These results are experimental and do not
-  constitute an operational drought warning.
+  Rainfall indicators are derived from CHIRPS v3
+  for {rainfallPeriod}, using historical references.
+
+  The drought-risk assessment is an experimental
+  decision-support indicator based on vegetation
+  and rainfall conditions, not an official drought warning.
 </p>
 
 

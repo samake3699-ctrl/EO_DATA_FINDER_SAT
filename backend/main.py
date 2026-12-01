@@ -210,6 +210,31 @@ def get_analysis_results():
         ) from exc
 
 
+# Sprint 5 - Dynamic CHIRPS rainfall results
+
+@app.get("/api/analysis/chirps-results")
+def get_dynamic_chirps_results(
+    year: int = Query(default=2025, ge=1991, le=2100),
+    month: int = Query(default=10, ge=1, le=12),
+):
+    from analysis_results import get_chirps_results
+
+    try:
+        return get_chirps_results(year, month)
+
+    except FileNotFoundError as exc:
+        raise HTTPException(
+            status_code=404,
+            detail="CHIRPS data unavailable for this period."
+        ) from exc
+
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail=str(exc)
+        ) from exc
+
+
 # Sprint 4 - Serve the real Sentinel-2 NDVI preview
 
 @app.get("/api/analysis/ndvi-preview")
@@ -235,20 +260,38 @@ def get_ndvi_preview():
 
 # Sprint 4 - Serve the real CHIRPS rainfall chart
 
+
+# Sprint 5 - Dynamic CHIRPS rainfall chart
+
 @app.get("/api/analysis/chirps-chart")
-def get_chirps_chart():
+def get_chirps_chart(
+    year: int = Query(default=2025, ge=1991, le=2100),
+    month: int = Query(default=10, ge=1, le=12),
+):
+    from chirps_chart import generate_chirps_chart
+
     chart_path = (
         Path(__file__).resolve().parent
         / "data"
         / "chirps"
-        / "sikasso_chirps_comparison.png"
+        / f"sikasso_chirps_comparison_{year}_{month:02d}.png"
     )
 
-    if not chart_path.is_file():
+    try:
+        if not chart_path.is_file():
+            chart_path = generate_chirps_chart(year, month)
+
+    except FileNotFoundError as exc:
         raise HTTPException(
-            status_code=503,
-            detail="CHIRPS rainfall chart is unavailable."
-        )
+            status_code=404,
+            detail="CHIRPS data unavailable for this period."
+        ) from exc
+
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail=str(exc)
+        ) from exc
 
     return FileResponse(
         path=chart_path,
@@ -292,7 +335,15 @@ def get_selected_product_analysis(product_id: str):
         if result.get("productId") != product_id:
             raise ValueError("Product ID mismatch.")
 
-        rainfall = get_chirps_results()
+        # Use the acquisition month of the selected Sentinel-2 product
+        acquisition_date = date.fromisoformat(
+            result["acquisitionDate"][:10]
+        )
+
+        rainfall = get_chirps_results(
+            year=acquisition_date.year,
+            month=acquisition_date.month,
+        )
 
         return {
             "ndviAnalysis": {

@@ -70,9 +70,9 @@ LONGITUDE = -5.66654
 LATITUDE = 11.31755
 
 
-def read_chirps_rainfall(year):
+def read_chirps_rainfall(year, month=10):
     file_path = (
-        CHIRPS_DIR / f"chirps-v3.0.{year}.10.tif"
+        CHIRPS_DIR / f"chirps-v3.0.{year}.{month:02d}.tif"
     )
 
     if not file_path.exists():
@@ -116,14 +116,19 @@ def read_chirps_rainfall(year):
         return rainfall
 
 
-def get_chirps_results():
+def get_chirps_results(year=2025, month=10):
     # Read October rainfall values from 1991 to 2025
+    if not 1 <= month <= 12:
+        raise ValueError("Month must be between 1 and 12.")
+
     rainfall = {
-        year: read_chirps_rainfall(year)
-        for year in range(1991, 2026)
+        historical_year: read_chirps_rainfall(
+            historical_year, month
+        )
+        for historical_year in range(1991, 2025)
     }
 
-    observed = rainfall[2025]
+    observed = read_chirps_rainfall(year, month)
 
     def calculate_reference(start_year, end_year):
         historical_average = mean(
@@ -152,7 +157,7 @@ def get_chirps_results():
     return {
         "pilotArea": "Sikasso, Mali",
         "source": "CHIRPS v3",
-        "analysisMonth": "2025-10",
+        "analysisMonth": f"{year}-{month:02d}",
         "observedRainfallMm": round(observed, 2),
         "primaryReference": calculate_reference(
             1991, 2020
