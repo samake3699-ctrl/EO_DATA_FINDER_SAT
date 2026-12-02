@@ -332,6 +332,35 @@ async function handleSaveProduct() {
   >
     Analysis Workspace
   </button>
+  {/* Sprint 5 - PDF export in navigation */}
+{isAnalysisPage &&
+  selectedProductId &&
+  !analysisLoading &&
+  !analysisError &&
+  analysisData?.ndviAnalysis?.productId === selectedProductId && (
+    <a
+      href={`http://127.0.0.1:8000/api/analysis/products/${encodeURIComponent(
+        selectedProductId
+      )}/export-pdf`}
+      style={{
+        marginLeft: "auto",
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "8px",
+        padding: "10px 18px",
+        backgroundColor: "#124C3D",
+        color: "#FFFFFF",
+        borderRadius: "9px",
+        fontSize: "14px",
+        fontWeight: 600,
+        textDecoration: "none",
+        whiteSpace: "nowrap",
+      }}
+    >
+      ↓ Export PDF
+    </a>
+  )}
 </nav>
 
 {!isAnalysisPage && (
@@ -632,9 +661,11 @@ async function handleSaveProduct() {
 
   <div className="s4-analysis-heading-side">
     <span className="s4-analysis-step">03 · Analysis</span>
+
     <span className="status-label warning-label">
       Experimental
     </span>
+
   </div>
 </div>
 
@@ -754,66 +785,60 @@ async function handleSaveProduct() {
 <article className="metric-card">
   <span>Drought risk</span>
 
-  
-<strong
-  className="risk-value"
-  style={{
-    color:
-      analysisData?.rainfallAnalysis?.droughtRisk?.level === "High"
-        ? "#b42318"
-        : analysisData?.rainfallAnalysis?.droughtRisk?.level === "Moderate"
-          ? "#9a6700"
-          : analysisData?.rainfallAnalysis?.droughtRisk?.level === "Low"
-            ? "#267448"
-            : "#586773"
-  }}
->
-
-    {analysisLoading
-      ? "Loading..."
-      : analysisError
-        ? "Unavailable"
-        : (
-            analysisData?.rainfallAnalysis?.droughtRisk?.level
-            ?? "Not available"
-          )}
-  </strong>
-
-  <small>
-    CHIRPS · {rainfallPeriod} ·
-    P10/P20 (1991–2020)
-  </small>
-
-{analysisData?.rainfallAnalysis?.droughtRisk && (
-  <small>
-    P10: {analysisData.rainfallAnalysis.droughtRisk.p10Mm.toFixed(2)} mm
-    {" · "}
-    P20: {analysisData.rainfallAnalysis.droughtRisk.p20Mm.toFixed(2)} mm
-  </small>
-)}
-
-{!analysisLoading &&
-  !analysisError &&
-  analysisData?.rainfallAnalysis?.droughtRisk && (
-    <small
-      title={analysisData.rainfallAnalysis.droughtRisk.explanation}
+  <div className="s5-risk-inline">
+    <strong
+      className="risk-value"
       style={{
-        display: "block",
-        marginTop: "6px",
-        fontSize: "12px",
-        lineHeight: "1.3",
-        color: "#586773"
+        color:
+          analysisData?.rainfallAnalysis?.droughtRisk?.level === "High"
+            ? "#b42318"
+            : analysisData?.rainfallAnalysis?.droughtRisk?.level === "Moderate"
+              ? "#9a6700"
+              : analysisData?.rainfallAnalysis?.droughtRisk?.level === "Low"
+                ? "#267448"
+                : "#586773"
       }}
     >
-      <strong>Why?</strong>{" "}
-      {analysisData.rainfallAnalysis.droughtRisk.level === "High"
-        ? "Rainfall ≤ P10"
-        : analysisData.rainfallAnalysis.droughtRisk.level === "Moderate"
-          ? "P10 < rainfall ≤ P20"
-          : "Rainfall > P20"}
-    </small>
-  )}
+      {analysisLoading
+        ? "Loading..."
+        : analysisError
+          ? "Unavailable"
+          : analysisData?.rainfallAnalysis?.droughtRisk?.level
+            ?? "Not available"}
+    </strong>
 
+    {!analysisLoading &&
+      !analysisError &&
+      analysisData?.rainfallAnalysis?.droughtRisk && (
+        <small
+          className="s5-risk-reason"
+          title={
+            analysisData.rainfallAnalysis.droughtRisk.explanation
+          }
+        >
+          Why?{" "}
+          {analysisData.rainfallAnalysis.droughtRisk.level === "High"
+            ? "Rainfall ≤ P10"
+            : analysisData.rainfallAnalysis.droughtRisk.level === "Moderate"
+              ? "P10 < rainfall ≤ P20"
+              : "Rainfall > P20"}
+        </small>
+      )}
+  </div>
+
+  <small className="s5-risk-meta">
+    CHIRPS · {rainfallPeriod}
+
+    {analysisData?.rainfallAnalysis?.droughtRisk && (
+      <>
+        {" · "}P10:{" "}
+        {analysisData.rainfallAnalysis.droughtRisk.p10Mm.toFixed(2)} mm
+
+        {" · "}P20:{" "}
+        {analysisData.rainfallAnalysis.droughtRisk.p20Mm.toFixed(2)} mm
+      </>
+    )}
+  </small>
 </article>
 
               </div>
@@ -904,9 +929,12 @@ async function handleSaveProduct() {
   Rainfall indicators are derived from CHIRPS v3
   for {rainfallPeriod}, using historical references.
 
-  The drought-risk assessment is an experimental
-  decision-support indicator based on vegetation
-  and rainfall conditions, not an official drought warning.
+  The experimental meteorological drought-risk classification
+  is based exclusively on CHIRPS rainfall percentiles
+  (P10 and P20). NDVI provides complementary vegetation
+  information and does not determine the risk category.
+
+  This assessment is not an official drought warning.
 </p>
 
 

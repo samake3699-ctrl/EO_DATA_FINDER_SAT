@@ -438,3 +438,62 @@ def get_selected_ndvi_preview(product_id: str):
         path=image_path,
         media_type="image/png"
     )
+# Sprint 5 - Export dynamic environmental analysis report
+
+@app.get("/api/analysis/products/{product_id}/export-pdf")
+def export_selected_product_pdf(product_id: str):
+    from datetime import datetime, timezone
+    from uuid import uuid4
+
+    from fastapi.responses import Response
+
+    from pdf_data_adapter import adapt_selected_product_for_pdf
+    from pdf_report import generate_report_pdf
+
+    # Retrieve real analysis results for the selected product
+    result = get_selected_product_analysis(product_id)
+
+    # Convert Sentinel-2 and CHIRPS results to PDF fields
+    try:
+        report_data = adapt_selected_product_for_pdf(result)
+    except (FileNotFoundError, ValueError, KeyError) as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="PDF analysis data is unavailable or invalid."
+        ) from exc
+
+    # Dynamic report metadata
+    now = datetime.now(timezone.utc)
+
+    report_id = (
+        f"EO-{now:%Y%m%d}-{uuid4().hex[:8].upper()}"
+    )
+
+    generated_at = now.strftime("%d %B %Y, %H:%M UTC")
+
+    # Generate the approved three-page PDF
+    pdf_bytes = generate_report_pdf(
+        report_data["product_id"],
+        report_data["study_area"],
+        report_data["acquisition_date"],
+        report_id,
+        generated_at,
+        report_data["analysis_data"]
+    )
+
+    filename = (
+        f"EO_Data_Finder_{product_id[:8]}_"
+        f"{now:%Y%m%d_%H%M%S}.pdf"
+    )
+
+    # Return the PDF for download
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": (
+                f'attachment; filename="{filename}"'
+            ),
+            "Cache-Control": "no-store"
+        }
+    )

@@ -36,3 +36,12 @@ backend/*.sqlite3
 
 # Sprint 4 - downloaded satellite imagery
 backend/data/
+# Sprint 5 - Temporary PDF test reports
+backend/report_*.pdf
+backend/test_*.pdf
+
+# Local SQLite database
+/eo_data_finder.db
+
+# Local backup - not part of the deliverable
+/SPRINT_4_local_backup.md

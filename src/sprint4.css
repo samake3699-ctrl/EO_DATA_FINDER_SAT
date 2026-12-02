@@ -435,13 +435,22 @@
   gap: 10px;
 }
 
+/* Sprint 5 - Compact environmental indicators */
+
+.analysis-card .metrics-grid {
+  grid-auto-rows: auto;
+  align-items: stretch;
+  gap: 10px;
+}
+
 .analysis-card .metric-card {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  min-height: 88px;
-  padding: 10px 14px;
+  justify-content: flex-start;
+  height: auto;
+  min-height: 0;
+  padding: 12px 16px;
+  gap: 6px;
 }
 
 .analysis-card .metric-card strong {
@@ -703,4 +712,102 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+/* =========================================
+   SPRINT 5 - FLAT INDICATOR CARDS
+   ========================================= */
+
+.analysis-card .metrics-grid {
+  align-items: stretch;
+  gap: 10px;
+}
+
+.analysis-card .metric-card {
+  height: auto;
+  min-height: 0;
+  padding: 8px 14px;
+  gap: 3px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Compact indicator values */
+.analysis-card .metric-card > strong {
+  font-size: 1.4rem;
+  line-height: 1.1;
+}
+
+/* Compact secondary information */
+.analysis-card .metric-card small {
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+/* Prevent "Why?" from becoming oversized */
+.analysis-card .metric-card small strong {
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+/* Remove extra space before the risk explanation */
+.analysis-card .metric-card small[title] {
+  margin-top: 2px !important;
+}
+/* =========================================
+   SPRINT 5 - COMPACT METRIC CARDS
+   ========================================= */
+
+.analysis-card .metrics-grid {
+  align-items: stretch;
+  gap: 10px;
+}
+
+.analysis-card .metrics-grid .metric-card {
+  box-sizing: border-box;
+  height: auto !important;
+  min-height: 0 !important;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 10px 14px;
+  gap: 5px;
+}
+
+.analysis-card .metric-card > strong {
+  font-size: 1.45rem;
+  line-height: 1.15;
+}
+
+.analysis-card .metric-card small {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+/* Drought risk: level and explanation on one row */
+
+.analysis-card .s5-risk-inline {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.analysis-card .s5-risk-inline > strong {
+  font-size: 1.45rem;
+  line-height: 1.15;
+}
+
+.analysis-card .s5-risk-reason {
+  color: #64756f;
+  font-size: 11px;
+}
+
+.analysis-card .s5-risk-meta {
+  color: #64756f;
+  overflow-wrap: anywhere;
 }
