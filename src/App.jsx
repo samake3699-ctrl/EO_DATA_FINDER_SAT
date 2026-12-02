@@ -726,7 +726,17 @@ async function handleSaveProduct() {
 <article className="metric-card">
   <span>Rainfall anomaly</span>
 
-  <strong className="orange-value">
+  <strong
+  className="orange-value"
+  style={{
+    color:
+      analysisData?.rainfallAnalysis?.primaryReference?.anomalyPercent < 0
+        ? "#b42318"
+        : analysisData?.rainfallAnalysis?.primaryReference?.anomalyPercent > 0
+          ? "#267448"
+          : "#586773"
+  }}
+>
     {analysisLoading
       ? "Loading..."
       : analysisError
@@ -743,13 +753,71 @@ async function handleSaveProduct() {
                 
 <article className="metric-card">
   <span>Drought risk</span>
-  <strong className="risk-value">
-    Not calculated
+
+  
+<strong
+  className="risk-value"
+  style={{
+    color:
+      analysisData?.rainfallAnalysis?.droughtRisk?.level === "High"
+        ? "#b42318"
+        : analysisData?.rainfallAnalysis?.droughtRisk?.level === "Moderate"
+          ? "#9a6700"
+          : analysisData?.rainfallAnalysis?.droughtRisk?.level === "Low"
+            ? "#267448"
+            : "#586773"
+  }}
+>
+
+    {analysisLoading
+      ? "Loading..."
+      : analysisError
+        ? "Unavailable"
+        : (
+            analysisData?.rainfallAnalysis?.droughtRisk?.level
+            ?? "Not available"
+          )}
   </strong>
-  <small>Planned for Sprint 5</small>
+
+  <small>
+    CHIRPS · {rainfallPeriod} ·
+    P10/P20 (1991–2020)
+  </small>
+
+{analysisData?.rainfallAnalysis?.droughtRisk && (
+  <small>
+    P10: {analysisData.rainfallAnalysis.droughtRisk.p10Mm.toFixed(2)} mm
+    {" · "}
+    P20: {analysisData.rainfallAnalysis.droughtRisk.p20Mm.toFixed(2)} mm
+  </small>
+)}
+
+{!analysisLoading &&
+  !analysisError &&
+  analysisData?.rainfallAnalysis?.droughtRisk && (
+    <small
+      title={analysisData.rainfallAnalysis.droughtRisk.explanation}
+      style={{
+        display: "block",
+        marginTop: "6px",
+        fontSize: "12px",
+        lineHeight: "1.3",
+        color: "#586773"
+      }}
+    >
+      <strong>Why?</strong>{" "}
+      {analysisData.rainfallAnalysis.droughtRisk.level === "High"
+        ? "Rainfall ≤ P10"
+        : analysisData.rainfallAnalysis.droughtRisk.level === "Moderate"
+          ? "P10 < rainfall ≤ P20"
+          : "Rainfall > P20"}
+    </small>
+  )}
+
 </article>
 
               </div>
+
 
               
 <article className="indicator-panel">

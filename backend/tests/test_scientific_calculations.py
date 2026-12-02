@@ -99,7 +99,7 @@ def test_ndvi_rejects_scene_without_valid_pixels(tmp_path, monkeypatch):
 
 def test_chirps_anomalies_with_known_historical_values(monkeypatch):
     """Verify both reference periods without requiring 35 large GeoTIFFs."""
-    def fake_october_rainfall(year):
+    def fake_october_rainfall(year, month=10):
         if year == 2025:
             return 50.0
         if year >= 2021:

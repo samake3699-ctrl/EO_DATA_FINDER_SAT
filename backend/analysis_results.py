@@ -4,7 +4,7 @@ import json
 
 import numpy as np
 import rasterio
-
+from drought_risk import calculate_drought_risk
 
 DATA_DIR = Path(__file__).parent / "data"
 
@@ -130,6 +130,16 @@ def get_chirps_results(year=2025, month=10):
 
     observed = read_chirps_rainfall(year, month)
 
+        # Sprint 5 - Calculate drought risk using CHIRPS percentiles
+    historical_values = [
+        rainfall[y] for y in range(1991, 2021)
+    ]
+
+    drought_risk = calculate_drought_risk(
+        observed,
+        historical_values
+    )
+    
     def calculate_reference(start_year, end_year):
         historical_average = mean(
             rainfall[year]
@@ -164,7 +174,8 @@ def get_chirps_results(year=2025, month=10):
         ),
         "secondaryReference": calculate_reference(
             1995, 2024
-        )
+        ),
+        "droughtRisk": drought_risk
     }
 
 
