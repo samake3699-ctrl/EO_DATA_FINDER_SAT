@@ -311,7 +311,7 @@ async function handleSaveProduct() {
           </div>
         </div>
 
-        <div className="header-badge">S4 · Environmental Analytics</div>
+        <div className="header-badge">S5 · Finalization</div>
       </header>
 
 
@@ -367,16 +367,14 @@ async function handleSaveProduct() {
   <>
 
       <div className="prototype-notice s2-notice">
-        <strong>Sprint 4 — Environmental Analytics:</strong>
+        <strong>S5 · Finalization</strong>
           <span>
-            React is connected to FastAPI and SQLite. Satellite product searches
-            support acquisition dates and cloud coverage, with Sikasso as the
-            pilot area. Real Sentinel-2 product metadata is retrieved from the
-            Copernicus catalogue for the Sikasso pilot area.
-            Selected product metadata can be saved in SQLite.
-            Real NDVI and CHIRPS indicators are available for the
-            Sikasso October 2025 pilot dataset. Drought-risk
-            prediction is planned for Sprint 5.
+            EO Data Finder integrates Sentinel-2 vegetation analysis
+            with dynamic CHIRPS rainfall monitoring.
+            The experimental drought-risk classification uses
+            historical rainfall percentiles (P10 and P20).
+            NDVI provides complementary vegetation information.
+            Selected analyses can be exported as dynamic PDF reports.
           </span>
       </div>
       <div className="s4-workspace">
@@ -942,7 +940,7 @@ async function handleSaveProduct() {
       )}
 
       <footer className="app-footer">
-        EO Data Finder · Sprint 4 · Environmental Analytics
+        EO Data Finder · S5 · Finalization
       </footer>
     </main>
   );
