@@ -1,5 +1,13 @@
 # EO Data Finder
 
+**Earth Observation Satellite Data Discovery and Experimental Environmental Monitoring**
+
+**Student:** Adama SAMAKE  
+**Group:** M80-103CB-26  
+**University:** Moscow Aviation Institute (MAI)  
+**Course:** Agile Software Development Methodologies  
+**Project type:** Individual semester project
+
 EO Data Finder is a web application designed to search, review, and explore Earth Observation satellite products, with an initial focus on Sentinel-2 imagery and environmental monitoring in Mali.
 
 The project is developed incrementally using Agile principles, with new features delivered and evaluated during each sprint.
