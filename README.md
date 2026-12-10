@@ -12,6 +12,12 @@ EO Data Finder is a web application designed to search, review, and explore Eart
 
 The project is developed incrementally using Agile principles, with new features delivered and evaluated during each sprint.
 
+## Final Application Screenshot
+
+![EO Data Finder — Sprint 5 analysis workspace, October 2025](docs/screenshots/sprint5-analysis.webp)
+
+*Sikasso pilot analysis: selected Sentinel-2 NDVI, CHIRPS rainfall comparison, and an experimental drought-risk assessment (not an official warning).*
+
 ## Sprint 1 — Product and Foundation
 
 The first sprint focused on establishing the product concept and developing an initial React prototype.
@@ -208,50 +214,6 @@ Tests use isolated test data and mocked Copernicus responses.
 Live catalogue connectivity was also checked separately.
 
 
-## Sprint 4 — Environmental Analytics
-
-Sprint 4 introduces real environmental analysis for the
-Sikasso pilot area in Mali.
-
-### Implemented features
-
-- Search for real Sentinel-2 Level-2A products.
-- Select a satellite product for analysis.
-- Automatically download B04, B08, dataMask and SCL.
-- Calculate NDVI for the selected product.
-- Exclude invalid or unsuitable pixels using SCL.
-- Generate a georeferenced NDVI GeoTIFF and PNG preview.
-- Calculate October 2025 rainfall anomalies using CHIRPS v3.
-- Compare rainfall against 1991–2020 and 1995–2024.
-- Display real results in the React Analysis Workspace.
-- Reuse previously generated product analyses.
-
-### Architecture
-
-React + Vite → FastAPI → Copernicus Data Space
-                     ↓
-             Python + Rasterio
-                     ↓
-        NDVI GeoTIFF / PNG / JSON
-
-CHIRPS historical files → Python → Rainfall anomalies
-
-### Testing
-
-- 26 automated Python tests passed, including 3 scientific calculation tests.
-- Real Sentinel-2 product processing tested manually.
-- Dynamic NDVI map and statistics displayed in React.
-
-### Current limitations
-
-- Only the Sikasso pilot area is supported.
-- CHIRPS rainfall represents one pilot grid location.
-- Rainfall analysis currently uses October 2025.
-- Raster files are stored locally and excluded from Git.
-- Historical CHIRPS files must be obtained separately.
-- Drought-risk prediction is not implemented yet.
-- Results are experimental, not operational warnings.
-
 ## Sprint 3 — Growth
 
 Sprint 3 connects EO Data Finder to the real Copernicus
@@ -299,6 +261,50 @@ Environmental analysis results remain simulated.
 - [Watch Sprint 3 Demo](https://github.com/samake3699-ctrl/EO_DATA_FINDER_SAT/releases/tag/sprint-3)
 
 
+
+## Sprint 4 — Environmental Analytics
+
+Sprint 4 introduces real environmental analysis for the
+Sikasso pilot area in Mali.
+
+### Implemented features
+
+- Search for real Sentinel-2 Level-2A products.
+- Select a satellite product for analysis.
+- Automatically download B04, B08, dataMask and SCL.
+- Calculate NDVI for the selected product.
+- Exclude invalid or unsuitable pixels using SCL.
+- Generate a georeferenced NDVI GeoTIFF and PNG preview.
+- Calculate October 2025 rainfall anomalies using CHIRPS v3.
+- Compare rainfall against 1991–2020 and 1995–2024.
+- Display real results in the React Analysis Workspace.
+- Reuse previously generated product analyses.
+
+### Architecture
+
+React + Vite → FastAPI → Copernicus Data Space
+                     ↓
+             Python + Rasterio
+                     ↓
+        NDVI GeoTIFF / PNG / JSON
+
+CHIRPS historical files → Python → Rainfall anomalies
+
+### Testing
+
+- 26 automated Python tests passed, including 3 scientific calculation tests.
+- Real Sentinel-2 product processing tested manually.
+- Dynamic NDVI map and statistics displayed in React.
+
+### Limitations at the end of Sprint 4
+
+- Only the Sikasso pilot area is supported.
+- CHIRPS rainfall represents one pilot grid location.
+- Rainfall analysis currently uses October 2025.
+- Raster files are stored locally and excluded from Git.
+- Historical CHIRPS files must be obtained separately.
+- Drought-risk prediction is not implemented yet.
+- Results are experimental, not operational warnings.
 
 ## Agile project management
 
