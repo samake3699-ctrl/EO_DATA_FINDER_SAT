@@ -165,8 +165,9 @@ a product is selected for analysis.
 The application stores generated NDVI GeoTIFF,
 PNG and JSON files locally in `backend/data/sentinel2/`.
 
-The CHIRPS analysis currently requires monthly
-October GeoTIFF files for 1991–2025 in
+The CHIRPS analysis requires historical monthly
+GeoTIFF files for 1991–2024, plus the selected
+analysis year (for example, 2025 or 2026), in
 `backend/data/chirps/`, named:
 
 `chirps-v3.0.YYYY.10.tif`
@@ -185,6 +186,12 @@ From the `backend` directory, run:
 Sprint 2: 14 automated tests passed.
 
 Sprint 3: 18 automated tests passed.
+
+Sprint 4: 26 automated tests passed.
+
+Sprint 5: 37 automated tests passed.
+
+Sprint 5 frontend: React production build completed successfully.
 
 The tests validate API endpoints, search filters, product
 metadata handling, and duplicate detection.
@@ -308,23 +315,50 @@ Development follows an iterative sprint-based workflow using GitHub Projects for
   - [Sprint 4 Report](SPRINT_4.md)
   - [Watch Sprint 4 Demo](https://github.com/samake3699-ctrl/EO_DATA_FINDER_SAT/releases/tag/sprint-4)
 
+
+- **Sprint 5 — Finalization and Drought-Risk Assessment**
+  - [Sprint 5 Report](SPRINT_5.md)
+  - [Watch Sprint 5 Demo](https://github.com/samake3699-ctrl/EO_DATA_FINDER_SAT/releases/tag/sprint-5)
+
 **GitHub Project Board:**
 https://github.com/users/samake3699-ctrl/projects/1/views/1
 
 
 
-## Sprint 5 — Finalization
 
-Sprint 5 will focus on completing and polishing the
-experimental MVP.
+## Sprint 5 — Finalization and Drought-Risk Assessment
 
-Planned work:
-- Complete the experimental drought-risk indicator
-  (Low, Moderate, High).
-- Combine NDVI and CHIRPS rainfall indicators.
-- Add analysis export functionality.
-- Improve testing and documentation.
-- Prepare the final demo and Agile reflection.
+Sprint 5 completes the experimental EO Data Finder MVP for the Sikasso pilot area in Mali.
 
-The drought-risk result will be clearly labelled
-as experimental, not an operational warning.
+### Implemented Features
+
+- Experimental drought-risk classification using CHIRPS rainfall percentiles (P10 and P20).
+- Historical rainfall baseline: 1991–2020.
+- Three drought-risk levels: High, Moderate, and Low.
+- Dynamic rainfall analysis for the selected period.
+- Sentinel-2 NDVI analysis as complementary vegetation information.
+- Dynamic three-page PDF report generation.
+- Final interface improvements and documentation.
+
+### Scientific Results
+
+| Period | Rainfall | Anomaly | Drought Risk |
+|---|---:|---:|---|
+| October 2025 | 38.25 mm | -60.19% | High |
+| October 2026 | 116.06 mm | +20.80% | Low |
+
+The drought-risk classification is based on CHIRPS rainfall. NDVI is a complementary indicator, not an input to the classification.
+
+The results are experimental and do not represent official drought warnings.
+
+### Testing and Validation
+
+- 37 Python automated tests passed.
+- React production build completed successfully.
+- Dynamic PDF export validated using 2025 and 2026 data.
+
+### Sprint 5 Deliverables
+
+- [Sprint 5 Report](SPRINT_5.md)
+- [Final Demonstration Video](https://github.com/samake3699-ctrl/EO_DATA_FINDER_SAT/releases/tag/sprint-5)
+- [Agile Project Board](https://github.com/users/samake3699-ctrl/projects/1/views/1)

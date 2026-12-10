@@ -50,15 +50,31 @@ NDVI results vary with the selected Sentinel-2 acquisition date; they support co
 - **PDF reports:** Dynamic three-page output checked using selected analyses for 2025 and 2026.
 - **Delivery:** Final Sprint 5 demonstration video uploaded and published as the GitHub release asset `EO-DATA-FINDER_S5-Final.mp4`.
 
-## 5. Lessons from *The DevOps Handbook*
+## 5. Lessons from *The Phoenix Project*
 
-**Flow:** Delivering classification logic, API integration, frontend cards, and PDF pages incrementally reduced integration risk. Each part was checked before the next change.
+*The Phoenix Project* by Gene Kim, Kevin Behr, and George Spafford illustrates how teams can improve software delivery by managing work effectively, identifying bottlenecks, and learning from feedback.
 
-**Feedback:** Pytest and production builds provided rapid feedback. Manual comparisons between 2025 and 2026 highlighted whether the rainfall period and displayed interpretation changed correctly.
+Three principles are particularly relevant to my EO Data Finder project.
 
-**Continual learning:** The attempt to combine rainfall anomalies with NDVI demonstrated the importance of temporal consistency and transparent scientific assumptions. A simpler, defensible model was preferable to a more complex but unstable experimental rule.
+**1. Flow — Improve the movement of work**
 
-**Reference:** Gene Kim, Jez Humble, Patrick Debois, and John Willis, *The DevOps Handbook*, IT Revolution.
+During Sprint 5, I divided the implementation into smaller tasks: rainfall classification, frontend integration, PDF generation, and testing. Completing and validating each component progressively helped me avoid unnecessary complexity and integration problems.
+
+**2. Feedback — Detect problems early**
+
+Automated tests and manual demonstrations provided feedback throughout development. By the end of Sprint 5, all 37 Python tests passed, and the React production build succeeded. These checks helped verify the application before the final demonstration.
+
+**3. Continual Experimentation and Learning — Improve through experience**
+
+I experimented with combining CHIRPS rainfall indicators and Sentinel-2 NDVI anomalies. However, the results were sensitive to satellite acquisition dates. Instead of adopting an insufficiently validated model, I retained the more transparent rainfall-percentile classification and documented NDVI as complementary evidence.
+
+**What I will apply in future projects**
+
+I will continue organizing development into small, testable tasks, obtaining feedback early, and documenting technical limitations. These practices are particularly important for scientific applications where the reliability and interpretation of results matter.
+
+**Book reference:** Gene Kim, Kevin Behr, and George Spafford, *The Phoenix Project: A Novel About IT, DevOps, and Helping Your Business Win*, IT Revolution.
+
+**Official publisher:** [The Phoenix Project — IT Revolution](https://itrevolution.com/product/the-phoenix-project/)
 
 ## 6. Sprint Retrospective and Limitations
 
